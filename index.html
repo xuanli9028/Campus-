@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Companion — Student Life Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🎓</span>
+        <div>
+          <h1>Campus Companion</h1>
+          <p class="brand-tagline">Survive uni. Thrive with friends.</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn active" data-section="dashboard" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">📅</span> This Week
+        </button>
+        <button class="nav-btn" data-section="assignments">
+          <span class="nav-icon" aria-hidden="true">📝</span> Assignments
+        </button>
+        <button class="nav-btn" data-section="schedule">
+          <span class="nav-icon" aria-hidden="true">🏫</span> Classes
+        </button>
+        <button class="nav-btn" data-section="study">
+          <span class="nav-icon" aria-hidden="true">📚</span> Study Plan
+        </button>
+        <button class="nav-btn" data-section="resources">
+          <span class="nav-icon" aria-hidden="true">🔗</span> Resources
+        </button>
+        <button class="nav-btn" data-section="group">
+          <span class="nav-icon" aria-hidden="true">👥</span> Group Tasks
+        </button>
+      </nav>
+    </aside>
+
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+      <button class="nav-btn active" data-section="dashboard" aria-label="This Week">
+        <span class="nav-icon" aria-hidden="true">📅</span>
+        <span class="nav-label">Week</span>
+      </button>
+      <button class="nav-btn" data-section="assignments" aria-label="Assignments">
+        <span class="nav-icon" aria-hidden="true">📝</span>
+        <span class="nav-label">Tasks</span>
+      </button>
+      <button class="nav-btn" data-section="schedule" aria-label="Classes">
+        <span class="nav-icon" aria-hidden="true">🏫</span>
+        <span class="nav-label">Class</span>
+      </button>
+      <button class="nav-btn" data-section="study" aria-label="Study Plan">
+        <span class="nav-icon" aria-hidden="true">📚</span>
+        <span class="nav-label">Study</span>
+      </button>
+      <button class="nav-btn" data-section="resources" aria-label="Resources">
+        <span class="nav-icon" aria-hidden="true">🔗</span>
+        <span class="nav-label">Share</span>
+      </button>
+      <button class="nav-btn" data-section="group" aria-label="Group Tasks">
+        <span class="nav-icon" aria-hidden="true">👥</span>
+        <span class="nav-label">Group</span>
+      </button>
+    </nav>
+
+    <main class="main">
+      <!-- Dashboard -->
+      <section id="dashboard" class="section active" aria-labelledby="dashboard-heading">
+        <header class="section-header">
+          <div>
+            <h2 id="dashboard-heading">This Week</h2>
+            <p class="section-subtitle" id="week-range-label"></p>
+          </div>
+          <button type="button" class="btn btn-primary" id="quick-add-assignment">+ Add Assignment</button>
+        </header>
+        <div class="dashboard-grid">
+          <div class="card card-today">
+            <h3>Today's Classes</h3>
+            <div id="dashboard-today-classes" class="card-content"></div>
+          </div>
+          <div class="card card-assignments">
+            <h3>Coming Up</h3>
+            <div id="dashboard-upcoming" class="card-content"></div>
+          </div>
+          <div class="card card-study">
+            <h3>Study Sessions</h3>
+            <div id="dashboard-study" class="card-content"></div>
+          </div>
+          <div class="card card-group">
+            <h3>Group Tasks</h3>
+            <div id="dashboard-group" class="card-content"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Assignments -->
+      <section id="assignments" class="section" aria-labelledby="assignments-heading">
+        <header class="section-header">
+          <div>
+            <h2 id="assignments-heading">Assignments &amp; Deadlines</h2>
+            <p class="section-subtitle">Keep track of what's due and when</p>
+          </div>
+        </header>
+        <form id="assignment-form" class="form-card">
+          <h3>Add Assignment</h3>
+          <div class="form-row">
+            <label for="assignment-title">Title</label>
+            <input type="text" id="assignment-title" required placeholder="e.g. Problem Set 3">
+          </div>
+          <div class="form-row form-row-2">
+            <div>
+              <label for="assignment-subject">Subject</label>
+              <select id="assignment-subject">
+                <option value="CS 101">CS 101</option>
+                <option value="Psych 201">Psych 201</option>
+                <option value="Calc II">Calc II</option>
+                <option value="English Lit">English Lit</option>
+                <option value="Bio Lab">Bio Lab</option>
+                <option value="custom">Other…</option>
+              </select>
+            </div>
+            <div id="assignment-custom-subject-wrap" class="hidden">
+              <label for="assignment-custom-subject">Custom subject</label>
+              <input type="text" id="assignment-custom-subject" placeholder="Subject name">
+            </div>
+            <div>
+              <label for="assignment-due">Due date</label>
+              <input type="date" id="assignment-due" required>
+            </div>
+          </div>
+          <div class="form-row form-row-2">
+            <div>
+              <label for="assignment-priority">Priority</label>
+              <select id="assignment-priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+            <div>
+              <label for="assignment-notes">Notes</label>
+              <input type="text" id="assignment-notes" placeholder="Optional notes">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Add Assignment</button>
+        </form>
+        <div id="assignments-list" class="list-container"></div>
+      </section>
+
+      <!-- Class Schedule -->
+      <section id="schedule" class="section" aria-labelledby="schedule-heading">
+        <header class="section-header">
+          <div>
+            <h2 id="schedule-heading">Class Schedule</h2>
+            <p class="section-subtitle">Your weekly timetable</p>
+          </div>
+        </header>
+        <form id="class-form" class="form-card">
+          <h3>Add Class</h3>
+          <div class="form-row form-row-2">
+            <div>
+              <label for="class-subject">Subject</label>
+              <select id="class-subject">
+                <option value="CS 101">CS 101</option>
+                <option value="Psych 201">Psych 201</option>
+                <option value="Calc II">Calc II</option>
+                <option value="English Lit">English Lit</option>
+                <option value="Bio Lab">Bio Lab</option>
+              </select>
+            </div>
+            <div>
+              <label for="class-day">Day</label>
+              <select id="class-day">
+                <option value="1">Monday</option>
+                <option value="2">Tuesday</option>
+                <option value="3">Wednesday</option>
+                <option value="4">Thursday</option>
+                <option value="5">Friday</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row form-row-3">
+            <div>
+              <label for="class-start">Start</label>
+              <input type="time" id="class-start" required value="09:00">
+            </div>
+            <div>
+              <label for="class-end">End</label>
+              <input type="time" id="class-end" required value="10:00">
+            </div>
+            <div>
+              <label for="class-location">Location</label>
+              <input type="text" id="class-location" placeholder="Room 204, Main Library…">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Add Class</button>
+        </form>
+        <div id="schedule-grid" class="schedule-grid"></div>
+        <div id="classes-list" class="list-container"></div>
+      </section>
+
+      <!-- Study Planner -->
+      <section id="study" class="section" aria-labelledby="study-heading">
+        <header class="section-header">
+          <div>
+            <h2 id="study-heading">Study Planner</h2>
+            <p class="section-subtitle">Plan focused sessions for the week ahead</p>
+          </div>
+        </header>
+        <form id="study-form" class="form-card">
+          <h3>Plan Study Session</h3>
+          <div class="form-row form-row-2">
+            <div>
+              <label for="study-subject">Subject</label>
+              <select id="study-subject">
+                <option value="CS 101">CS 101</option>
+                <option value="Psych 201">Psych 201</option>
+                <option value="Calc II">Calc II</option>
+                <option value="English Lit">English Lit</option>
+                <option value="Bio Lab">Bio Lab</option>
+              </select>
+            </div>
+            <div>
+              <label for="study-date">Date</label>
+              <input type="date" id="study-date" required>
+            </div>
+          </div>
+          <div class="form-row form-row-3">
+            <div>
+              <label for="study-duration">Duration</label>
+              <select id="study-duration">
+                <option value="30">30 min</option>
+                <option value="60">60 min</option>
+                <option value="90" selected>90 min</option>
+              </select>
+            </div>
+            <div>
+              <label for="study-location">Location</label>
+              <input type="text" id="study-location" placeholder="Main Library, Dorm room…">
+            </div>
+            <div>
+              <label for="study-goal">Goal</label>
+              <input type="text" id="study-goal" required placeholder="Finish problem set 3">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Add Session</button>
+        </form>
+        <div id="study-list" class="list-container"></div>
+      </section>
+
+      <!-- Resources -->
+      <section id="resources" class="section" aria-labelledby="resources-heading">
+        <header class="section-header">
+          <div>
+            <h2 id="resources-heading">Resource Drop</h2>
+            <p class="section-subtitle">Share links and notes with your crew</p>
+          </div>
+        </header>
+        <form id="resource-form" class="form-card">
+          <h3>Share a Resource</h3>
+          <div class="form-row">
+            <label for="resource-title">Title</label>
+            <input type="text" id="resource-title" required placeholder="Past exam archive">
+          </div>
+          <div class="form-row form-row-2">
+            <div>
+              <label for="resource-url">URL (optional)</label>
+              <input type="url" id="resource-url" placeholder="https://…">
+            </div>
+            <div>
+              <label for="resource-shared-by">Shared by</label>
+              <input type="text" id="resource-shared-by" placeholder="Your name">
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="resource-note">Note (if no URL)</label>
+            <input type="text" id="resource-note" placeholder="Quiet floor is level 3, east wing">
+          </div>
+          <div class="form-row">
+            <label for="resource-tags">Tags (comma-separated)</label>
+            <input type="text" id="resource-tags" placeholder="CS 101, campus, debate">
+          </div>
+          <button type="submit" class="btn btn-primary">Share Resource</button>
+        </form>
+        <div id="resource-filters" class="tag-filters"></div>
+        <div id="resources-list" class="list-container"></div>
+      </section>
+
+      <!-- Group Tasks -->
+      <section id="group" class="section" aria-labelledby="group-heading">
+        <header class="section-header">
+          <div>
+            <h2 id="group-heading">Group Tasks</h2>
+            <p class="section-subtitle">Coordinate with Dorm 4B, project teams &amp; clubs</p>
+          </div>
+        </header>
+        <form id="group-form" class="form-card">
+          <h3>Add Group Task</h3>
+          <div class="form-row">
+            <label for="group-title">Task</label>
+            <input type="text" id="group-title" required placeholder="Split slides for presentation">
+          </div>
+          <div class="form-row form-row-3">
+            <div>
+              <label for="group-name">Group</label>
+              <select id="group-name">
+                <option value="Dorm 4B Study Crew">Dorm 4B Study Crew</option>
+                <option value="CS Project Team">CS Project Team</option>
+                <option value="Debate Prep">Debate Prep</option>
+                <option value="Campus Radio">Campus Radio</option>
+              </select>
+            </div>
+            <div>
+              <label for="group-assignee">Assignee</label>
+              <input type="text" id="group-assignee" required placeholder="Alex">
+            </div>
+            <div>
+              <label for="group-due">Due date</label>
+              <input type="date" id="group-due" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Add Task</button>
+        </form>
+        <div id="group-list" class="list-container"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
