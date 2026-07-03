@@ -35,7 +35,29 @@
         <button class="nav-btn" data-section="group">
           <span class="nav-icon" aria-hidden="true">👥</span> Group Tasks
         </button>
+        <div class="nav-divider" aria-hidden="true"></div>
+        <button class="nav-btn" data-section="calendar">
+          <span class="nav-icon" aria-hidden="true">🗓️</span> Calendar
+        </button>
+        <button class="nav-btn" data-section="exams">
+          <span class="nav-icon" aria-hidden="true">📋</span> Exams
+        </button>
+        <button class="nav-btn" data-section="grades">
+          <span class="nav-icon" aria-hidden="true">📊</span> Grades
+        </button>
+        <button class="nav-btn" data-section="notes">
+          <span class="nav-icon" aria-hidden="true">📓</span> Notes
+        </button>
+        <button class="nav-btn" data-section="timer">
+          <span class="nav-icon" aria-hidden="true">⏱️</span> Focus Timer
+        </button>
       </nav>
+      <div class="sidebar-footer">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+          <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+          <span class="theme-toggle-label">Dark mode</span>
+        </button>
+      </div>
     </aside>
 
     <nav class="bottom-nav" aria-label="Mobile navigation">
@@ -63,7 +85,29 @@
         <span class="nav-icon" aria-hidden="true">👥</span>
         <span class="nav-label">Group</span>
       </button>
+      <button class="nav-btn nav-btn-more" id="mobile-more-btn" aria-label="More sections" aria-expanded="false">
+        <span class="nav-icon" aria-hidden="true">⋯</span>
+        <span class="nav-label">More</span>
+      </button>
     </nav>
+
+    <div class="more-menu hidden" id="more-menu" role="dialog" aria-label="More sections">
+      <div class="more-menu-backdrop" id="more-menu-backdrop"></div>
+      <div class="more-menu-panel">
+        <h3 class="more-menu-title">More</h3>
+        <div class="more-menu-grid">
+          <button class="more-menu-item" data-section="calendar"><span aria-hidden="true">🗓️</span> Calendar</button>
+          <button class="more-menu-item" data-section="exams"><span aria-hidden="true">📋</span> Exams</button>
+          <button class="more-menu-item" data-section="grades"><span aria-hidden="true">📊</span> Grades</button>
+          <button class="more-menu-item" data-section="notes"><span aria-hidden="true">📓</span> Notes</button>
+          <button class="more-menu-item" data-section="timer"><span aria-hidden="true">⏱️</span> Focus Timer</button>
+        </div>
+        <button type="button" class="theme-toggle theme-toggle-mobile" id="theme-toggle-mobile" aria-label="Toggle dark mode">
+          <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+          <span class="theme-toggle-label">Dark mode</span>
+        </button>
+      </div>
+    </div>
 
     <main class="main">
       <!-- Dashboard -->
@@ -91,6 +135,10 @@
           <div class="card card-group">
             <h3>Group Tasks</h3>
             <div id="dashboard-group" class="card-content"></div>
+          </div>
+          <div class="card card-exams">
+            <h3>Upcoming Exams</h3>
+            <div id="dashboard-exams" class="card-content"></div>
           </div>
         </div>
       </section>
@@ -324,6 +372,168 @@
           <button type="submit" class="btn btn-primary">Add Task</button>
         </form>
         <div id="group-list" class="list-container"></div>
+      </section>
+
+      <!-- Calendar -->
+      <section id="calendar" class="section" aria-labelledby="calendar-heading">
+        <header class="section-header">
+          <div>
+            <h2 id="calendar-heading">Calendar</h2>
+            <p class="section-subtitle">See assignments, exams, classes &amp; study sessions at a glance</p>
+          </div>
+          <div class="calendar-nav">
+            <button type="button" class="btn btn-ghost" id="calendar-prev" aria-label="Previous month">‹</button>
+            <span id="calendar-month-label" class="calendar-month-label"></span>
+            <button type="button" class="btn btn-ghost" id="calendar-next" aria-label="Next month">›</button>
+          </div>
+        </header>
+        <div id="calendar-grid" class="calendar-grid"></div>
+        <div id="calendar-day-detail" class="calendar-day-detail hidden"></div>
+      </section>
+
+      <!-- Exams -->
+      <section id="exams" class="section" aria-labelledby="exams-heading">
+        <header class="section-header">
+          <div>
+            <h2 id="exams-heading">Exams</h2>
+            <p class="section-subtitle">Track midterms, finals &amp; countdowns</p>
+          </div>
+        </header>
+        <form id="exam-form" class="form-card">
+          <h3>Add Exam</h3>
+          <div class="form-row">
+            <label for="exam-title">Title</label>
+            <input type="text" id="exam-title" required placeholder="e.g. CS 101 Midterm">
+          </div>
+          <div class="form-row form-row-2">
+            <div>
+              <label for="exam-subject">Subject</label>
+              <select id="exam-subject">
+                <option value="CS 101">CS 101</option>
+                <option value="Psych 201">Psych 201</option>
+                <option value="Calc II">Calc II</option>
+                <option value="English Lit">English Lit</option>
+                <option value="Bio Lab">Bio Lab</option>
+              </select>
+            </div>
+            <div>
+              <label for="exam-date">Date</label>
+              <input type="date" id="exam-date" required>
+            </div>
+          </div>
+          <div class="form-row form-row-2">
+            <div>
+              <label for="exam-time">Time (optional)</label>
+              <input type="time" id="exam-time">
+            </div>
+            <div>
+              <label for="exam-location">Location</label>
+              <input type="text" id="exam-location" placeholder="Hall B, Room 204…">
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="exam-notes">Notes</label>
+            <input type="text" id="exam-notes" placeholder="Chapters 1–5, bring calculator…">
+          </div>
+          <button type="submit" class="btn btn-primary">Add Exam</button>
+        </form>
+        <div id="exams-list" class="list-container"></div>
+      </section>
+
+      <!-- Grades -->
+      <section id="grades" class="section" aria-labelledby="grades-heading">
+        <header class="section-header">
+          <div>
+            <h2 id="grades-heading">Grades &amp; GPA</h2>
+            <p class="section-subtitle">Track scores and see your semester average</p>
+          </div>
+        </header>
+        <div class="gpa-summary card" id="gpa-summary"></div>
+        <form id="grade-form" class="form-card">
+          <h3>Add Grade</h3>
+          <div class="form-row form-row-2">
+            <div>
+              <label for="grade-subject">Subject</label>
+              <select id="grade-subject">
+                <option value="CS 101">CS 101</option>
+                <option value="Psych 201">Psych 201</option>
+                <option value="Calc II">Calc II</option>
+                <option value="English Lit">English Lit</option>
+                <option value="Bio Lab">Bio Lab</option>
+              </select>
+            </div>
+            <div>
+              <label for="grade-name">Assessment</label>
+              <input type="text" id="grade-name" required placeholder="e.g. Quiz 2, Midterm">
+            </div>
+          </div>
+          <div class="form-row form-row-3">
+            <div>
+              <label for="grade-score">Score</label>
+              <input type="number" id="grade-score" required min="0" step="0.01" placeholder="85">
+            </div>
+            <div>
+              <label for="grade-max">Out of</label>
+              <input type="number" id="grade-max" required min="1" step="0.01" value="100">
+            </div>
+            <div>
+              <label for="grade-weight">Weight %</label>
+              <input type="number" id="grade-weight" min="1" max="100" value="10" placeholder="10">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Add Grade</button>
+        </form>
+        <div id="grades-list" class="list-container"></div>
+      </section>
+
+      <!-- Notes -->
+      <section id="notes" class="section" aria-labelledby="notes-heading">
+        <header class="section-header">
+          <div>
+            <h2 id="notes-heading">Quick Notes</h2>
+            <p class="section-subtitle">Jot down ideas per subject — saved automatically</p>
+          </div>
+        </header>
+        <div class="form-card notes-editor">
+          <div class="form-row">
+            <label for="notes-subject">Subject</label>
+            <select id="notes-subject"></select>
+          </div>
+          <div class="form-row">
+            <label for="notes-content">Notes</label>
+            <textarea id="notes-content" rows="10" placeholder="Lecture highlights, formulas, reminders…"></textarea>
+          </div>
+          <p class="notes-save-hint" id="notes-save-hint">Changes save automatically.</p>
+        </div>
+        <div id="notes-subjects-list" class="notes-subjects-list"></div>
+      </section>
+
+      <!-- Focus Timer -->
+      <section id="timer" class="section" aria-labelledby="timer-heading">
+        <header class="section-header">
+          <div>
+            <h2 id="timer-heading">Focus Timer</h2>
+            <p class="section-subtitle">Pomodoro-style sessions to stay on track</p>
+          </div>
+        </header>
+        <div class="timer-card card">
+          <div class="timer-mode-tabs">
+            <button type="button" class="timer-mode-btn active" data-mode="focus">Focus</button>
+            <button type="button" class="timer-mode-btn" data-mode="break">Break</button>
+          </div>
+          <div class="timer-display" id="timer-display" aria-live="polite">25:00</div>
+          <p class="timer-status" id="timer-status">Ready to focus</p>
+          <div class="timer-controls">
+            <button type="button" class="btn btn-primary" id="timer-start">Start</button>
+            <button type="button" class="btn btn-ghost" id="timer-reset">Reset</button>
+          </div>
+          <div class="timer-settings">
+            <label for="timer-focus-mins">Focus (min)</label>
+            <input type="number" id="timer-focus-mins" min="1" max="90" value="25">
+            <label for="timer-break-mins">Break (min)</label>
+            <input type="number" id="timer-break-mins" min="1" max="30" value="5">
+          </div>
+        </div>
       </section>
     </main>
   </div>
